@@ -6,7 +6,11 @@ import { fileURLToPath } from "node:url"
 const root = fileURLToPath(new URL("..", import.meta.url))
 const path = (value: string) => `${root}/${value}`
 const text = (value: string) => readFile(path(value), "utf8")
-const exists = async (value: string) => access(path(value)).then(() => true, () => false)
+const exists = async (value: string) =>
+  access(path(value)).then(
+    () => true,
+    () => false,
+  )
 
 test("Android retains local notifications and unrelated mobile integrations", async () => {
   const [entry, pkg, cargo, app, capability, manifest] = await Promise.all([

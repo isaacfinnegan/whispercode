@@ -397,7 +397,14 @@ describe("warmSessions", () => {
       calls,
     )
 
-    await warmSessions({ ids: ["grandchild"], store, setStore, api: {} as ServerApi["session"], sdk, protocol: Promise.resolve("v1") })
+    await warmSessions({
+      ids: ["grandchild"],
+      store,
+      setStore,
+      api: {} as ServerApi["session"],
+      sdk,
+      protocol: Promise.resolve("v1"),
+    })
 
     expect(calls).toEqual(["grandchild", "child"])
     expect(store.session.map((item) => item.id)).toEqual(["child", "grandchild", "root"])
@@ -417,7 +424,14 @@ describe("warmSessions", () => {
       calls,
     )
 
-    await warmSessions({ ids: ["grandchild"], store, setStore, api: {} as ServerApi["session"], sdk, protocol: Promise.resolve("v1") })
+    await warmSessions({
+      ids: ["grandchild"],
+      store,
+      setStore,
+      api: {} as ServerApi["session"],
+      sdk,
+      protocol: Promise.resolve("v1"),
+    })
 
     expect(calls).toEqual(["child"])
     expect(store.session.map((item) => item.id)).toEqual(["child", "grandchild", "root"])

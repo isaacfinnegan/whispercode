@@ -41,6 +41,7 @@ Keep the external relay implementation and its commands working for existing ins
 ### Task 1: Extract a Shared FCM Provider Adapter
 
 **Files:**
+
 - Create: `packages/push-provider/package.json`
 - Create: `packages/push-provider/tsconfig.json`
 - Create: `packages/push-provider/src/index.ts`
@@ -222,6 +223,7 @@ rtk git commit -m "refactor(push): share FCM provider adapter"
 ### Task 2: Add an Owner-Only Backend Device Registry
 
 **Files:**
+
 - Create: `packages/push/src/device.ts`
 - Create: `packages/push/src/device.test.ts`
 - Modify: `packages/push/src/path.ts`
@@ -251,9 +253,7 @@ test("registers and updates one device without duplicating it", async () => {
   expect(data.devices).toHaveLength(1)
   expect(data.devices[0].token).toBe("token-b")
   expect(data.devices[0].tokenGeneration).toBe(2)
-  expect(await status()).toEqual([
-    expect.objectContaining({ id: "device-1", active: true, tokenGeneration: 2 }),
-  ])
+  expect(await status()).toEqual([expect.objectContaining({ id: "device-1", active: true, tokenGeneration: 2 })])
   expect(JSON.stringify(await status())).not.toContain("token-b")
 })
 ```
@@ -308,6 +308,7 @@ rtk git commit -m "feat(push): persist backend device registrations"
 ### Task 3: Implement Direct Backend-to-FCM Delivery
 
 **Files:**
+
 - Create: `packages/push/src/direct.ts`
 - Create: `packages/push/src/direct.test.ts`
 - Modify: `packages/push/package.json`
@@ -394,6 +395,7 @@ rtk git commit -m "feat(push): deliver backend events directly to FCM"
 ### Task 4: Add Secure Registration and Management CLI Commands
 
 **Files:**
+
 - Modify: `packages/push/src/cmd.ts`
 - Modify: `packages/push/src/cmd.test.ts`
 - Modify: `packages/push/src/cli.ts`
@@ -479,6 +481,7 @@ rtk git commit -m "feat(push): add direct device registration commands"
 ### Task 5: Connect the Plugin Event Hook to Direct Delivery
 
 **Files:**
+
 - Modify: `packages/push/src/index.ts`
 - Create: `packages/push/src/index.test.ts`
 - Modify: `packages/push/src/config.ts`
@@ -552,6 +555,7 @@ rtk git commit -m "feat(push): send notifications from OpenCode backends"
 ### Task 6: Expose a Stable Android Registration Payload
 
 **Files:**
+
 - Modify: `packages/android/src-tauri/mobile-bridge/android/src/main/java/SecurePreferencesManager.kt`
 - Modify: `packages/android/src-tauri/mobile-bridge/android/src/test/java/SecurePreferencesManagerTest.kt`
 - Modify: `packages/android/src-tauri/mobile-bridge/android/src/main/java/MobileBridgePlugin.kt`
@@ -644,6 +648,7 @@ rtk git commit -m "feat(android): expose backend push registration"
 ### Task 7: Add Authenticated PTY Registration Transport
 
 **Files:**
+
 - Create: `packages/app/src/utils/push-host-install.ts`
 - Create: `packages/app/src/utils/push-host-install.test.ts`
 - Create: `packages/app/src/utils/push-host.ts`
@@ -754,6 +759,7 @@ rtk git commit -m "feat(app): register push devices through backend PTY"
 ### Task 8: Coordinate Automatic Per-Server Registration
 
 **Files:**
+
 - Create: `packages/app/src/context/push-host.tsx`
 - Create: `packages/app/src/context/push-host.test.ts`
 - Modify: `packages/app/src/app.tsx`
@@ -828,6 +834,7 @@ rtk git commit -m "feat(app): register push with each OpenCode backend"
 ### Task 9: Replace Relay Pairing UI with Per-Server Status
 
 **Files:**
+
 - Modify: `packages/app/src/components/settings-mobile-notifications.tsx`
 - Modify: `packages/app/src/components/settings-mobile-notifications.test.ts`
 - Modify: `packages/app/src/components/settings-mobile-notifications-data.ts`
@@ -899,6 +906,7 @@ rtk git commit -m "feat(app): show backend push delivery status"
 ### Task 10: Add Security, Migration, and Multi-Server Integration Coverage
 
 **Files:**
+
 - Create: `packages/app/src/utils/push-host.integration.test.ts`
 - Create: `packages/push/src/direct.integration.test.ts`
 - Modify: `packages/push/src/cmd.test.ts`
@@ -952,6 +960,7 @@ rtk git commit -m "test(push): cover direct multi-server delivery"
 ### Task 11: Full Verification and Signed Android Build
 
 **Files:**
+
 - Verify only; expected source edits are fixes discovered by these checks.
 
 - [ ] **Step 1: Run all package test and typecheck gates**

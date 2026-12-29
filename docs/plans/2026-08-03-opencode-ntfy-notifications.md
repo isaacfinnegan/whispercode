@@ -92,18 +92,19 @@ OPENCODE_NTFY_APP_SERVER_URL="https://code.example.com"
 
 ## Notification Contract
 
-| Kind | ntfy title prefix | Message | Priority | Tag |
-| --- | --- | --- | --- | --- |
-| `complete` | `Response ready` | `Tap to return to WhisperCode` | 3 | `white_check_mark` |
-| `error` | `Session failed` | `Tap to return to WhisperCode` | 4 | `warning` |
-| `approval` | `Permission approval required` | `Tap to review in WhisperCode` | 4 | `lock` |
-| `question` | `Input required` | `Tap to answer in WhisperCode` | 4 | `question` |
+| Kind       | ntfy title prefix              | Message                        | Priority | Tag                |
+| ---------- | ------------------------------ | ------------------------------ | -------- | ------------------ |
+| `complete` | `Response ready`               | `Tap to return to WhisperCode` | 3        | `white_check_mark` |
+| `error`    | `Session failed`               | `Tap to return to WhisperCode` | 4        | `warning`          |
+| `approval` | `Permission approval required` | `Tap to review in WhisperCode` | 4        | `lock`             |
+| `question` | `Input required`               | `Tap to answer in WhisperCode` | 4        | `question`         |
 
 Append a sanitized session title to the title prefix when available. Cap the complete title, including the prefix and `: ` separator, at 100 Unicode code points. Do not include prompts, responses, filesystem paths, credentials, or tokens.
 
 ### Task 1: Scaffold the Standalone Project
 
 **Files:**
+
 - Create: `package.json`
 - Create: `tsconfig.json`
 
@@ -205,6 +206,7 @@ rtk git commit -m "chore: scaffold opencode ntfy plugin"
 ### Task 2: Parse and Validate Environment Configuration
 
 **Files:**
+
 - Create: `src/config.ts`
 - Create: `src/config.test.ts`
 
@@ -220,9 +222,7 @@ export type Config = {
   appServerURL: string
 }
 
-export type ConfigResult =
-  | { ok: true; value: Config }
-  | { ok: false; issues: string[] }
+export type ConfigResult = { ok: true; value: Config } | { ok: false; issues: string[] }
 
 export function readConfig(env: Record<string, string | undefined>): ConfigResult
 ```
@@ -291,6 +291,7 @@ rtk git commit -m "feat: validate ntfy environment"
 ### Task 3: Build Privacy-Safe Notification Payloads
 
 **Files:**
+
 - Create: `src/notification.ts`
 - Create: `src/notification.test.ts`
 
@@ -340,8 +341,7 @@ expect(
   message: "Tap to return to WhisperCode",
   priority: 3,
   tags: ["white_check_mark"],
-  click:
-    "opencode://open-session?server=https%3A%2F%2Fcode.example.com&session=ses_abc123",
+  click: "opencode://open-session?server=https%3A%2F%2Fcode.example.com&session=ses_abc123",
 })
 ```
 
@@ -391,6 +391,7 @@ rtk git commit -m "feat: build ntfy notification payloads"
 ### Task 4: Implement the Bounded Ntfy HTTP Client
 
 **Files:**
+
 - Create: `src/publish.ts`
 - Create: `src/publish.test.ts`
 
@@ -455,6 +456,7 @@ rtk git commit -m "feat: publish notifications through ntfy"
 ### Task 5: Detect Notification-Worthy Session Events
 
 **Files:**
+
 - Create: `src/events.ts`
 - Create: `src/events.test.ts`
 
@@ -490,14 +492,14 @@ Tests must prove:
 
 Pin fixtures to the OpenCode 1.18.5 runtime shapes:
 
-| Event | Required properties |
-| --- | --- |
-| `session.created`, `session.updated`, `session.deleted` | `{ info: { id, parentID?, title } }` |
-| `session.status` | `{ sessionID, status: { type: "busy" | "retry" | "idle", ... } }` |
-| `session.idle` | `{ sessionID }` |
-| `session.error` | `{ sessionID?, error? }` |
-| `permission.updated` | `{ id, sessionID, ... }`; use `id` as `requestID` |
-| `question.asked` compatibility event | `{ id, sessionID, ... }`; use `id` as `requestID` |
+| Event                                                   | Required properties                               |
+| ------------------------------------------------------- | ------------------------------------------------- | ------- | ---------------- |
+| `session.created`, `session.updated`, `session.deleted` | `{ info: { id, parentID?, title } }`              |
+| `session.status`                                        | `{ sessionID, status: { type: "busy"              | "retry" | "idle", ... } }` |
+| `session.idle`                                          | `{ sessionID }`                                   |
+| `session.error`                                         | `{ sessionID?, error? }`                          |
+| `permission.updated`                                    | `{ id, sessionID, ... }`; use `id` as `requestID` |
+| `question.asked` compatibility event                    | `{ id, sessionID, ... }`; use `id` as `requestID` |
 
 `@opencode-ai/sdk` 1.18.5 declares the first six shapes but does not include `question.asked` in its static `Event` union. Keep `ingest(event: unknown)` and validate that compatibility event structurally; do not cast the hook's full event union or inspect question text/options. Task 10 must confirm that the installed OpenCode host actually emits this event before question notifications can be marked complete.
 
@@ -552,6 +554,7 @@ rtk git commit -m "feat: detect session notification events"
 ### Task 6: Compose the OpenCode Plugin Lifecycle
 
 **Files:**
+
 - Create: `src/plugin.ts`
 - Create: `src/plugin.test.ts`
 
@@ -633,6 +636,7 @@ rtk git commit -m "feat: add reliable opencode ntfy plugin"
 ### Task 7: Add CLI, Setup Skill, and Operator Documentation
 
 **Files:**
+
 - Create: `src/cli.ts`
 - Create: `src/cli.test.ts`
 - Create: `skills/opencode-ntfy/SKILL.md`
@@ -648,11 +652,7 @@ export type IO = {
   err(message: string): void
 }
 
-export async function run(
-  argv: string[],
-  env: Record<string, string | undefined>,
-  io: IO,
-): Promise<number>
+export async function run(argv: string[], env: Record<string, string | undefined>, io: IO): Promise<number>
 ```
 
 Required behavior:
@@ -736,6 +736,7 @@ rtk git commit -m "docs: add ntfy setup and diagnostics"
 **Precondition:** Create a clean WhisperCode worktree from `dev` and verify that it contains merge commit `3497b64a42`. Carry this plan into that worktree. Do not implement Android changes in the dirty primary checkout.
 
 **Files:**
+
 - Modify: `packages/app/src/pages/layout/deep-links.ts`
 - Modify: `packages/app/src/pages/layout/helpers.test.ts`
 - Modify: `packages/app/src/pages/layout.tsx`
@@ -762,9 +763,7 @@ Add imports for `acknowledgePendingDeepLinks`, `collectOpenSessionDeepLinks`, an
 
 ```ts
 expect(
-  parseOpenSessionDeepLink(
-    "opencode://open-session?server=https%3A%2F%2Fcode.example.com%2F&session=ses_abc123",
-  ),
+  parseOpenSessionDeepLink("opencode://open-session?server=https%3A%2F%2Fcode.example.com%2F&session=ses_abc123"),
 ).toEqual({ server: "https://code.example.com", session: "ses_abc123" })
 ```
 
@@ -895,6 +894,7 @@ rtk git commit -m "feat(app): route open-session deep links"
 ### Task 9: Add Push-Independent Android Deep-Link Delivery
 
 **Files:**
+
 - Create: `packages/android/src/deep-link-native.ts`
 - Create: `packages/android/src/deep-link-native.test.ts`
 - Modify: `packages/android/src/bridge.ts`
@@ -1180,6 +1180,7 @@ rtk git commit -m "feat(android): open session deep links"
 ### Task 10: Verify the End-to-End Feature
 
 **Files:**
+
 - Modify only if verification finds a defect in files already listed above.
 
 - [ ] **Step 1: Run standalone project verification**

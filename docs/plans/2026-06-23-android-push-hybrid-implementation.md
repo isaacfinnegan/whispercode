@@ -122,9 +122,10 @@ test("legacy apns requests default to the apns provider", async () => {
       { apns_token: "legacy-token", device_name: "iPhone", app_version: "1.0.0" },
       "https://relay.example",
     )
-    const row = db.db
-      .prepare("SELECT push_provider, push_token FROM pair_request WHERE id = ?")
-      .get(pair.pair_id) as { push_provider: string; push_token: string }
+    const row = db.db.prepare("SELECT push_provider, push_token FROM pair_request WHERE id = ?").get(pair.pair_id) as {
+      push_provider: string
+      push_token: string
+    }
     expect(row).toEqual({ push_provider: "apns", push_token: "legacy-token" })
   } finally {
     db.close()
@@ -252,10 +253,7 @@ describe("push fcm", () => {
       project: "project-1",
       accessToken: async () => "access",
       fetch: async () =>
-        Response.json(
-          { error: { status: "NOT_FOUND", details: [{ errorCode: "UNREGISTERED" }] } },
-          { status: 404 },
-        ),
+        Response.json({ error: { status: "NOT_FOUND", details: [{ errorCode: "UNREGISTERED" }] } }, { status: 404 }),
     })
     expect(await fcm.send({ delivery: "dlv_1", token: "dead", kind: "complete", channel: "ch_1" })).toEqual({
       sent: false,
@@ -1164,16 +1162,16 @@ Confirm begin, host claim, active polling, preference update, test push, token r
 
 Exercise all cases:
 
-| App state | Expected result |
-| --- | --- |
-| Foreground | Native event refreshes the app; no tray duplicate |
-| Background | One tray notification appears |
-| Process killed by OS | One tray notification appears |
+| App state                              | Expected result                                                                    |
+| -------------------------------------- | ---------------------------------------------------------------------------------- |
+| Foreground                             | Native event refreshes the app; no tray duplicate                                  |
+| Background                             | One tray notification appears                                                      |
+| Process killed by OS                   | One tray notification appears                                                      |
 | Notification tapped while backgrounded | Existing task resumes and refreshes; an optional validated href opens when present |
-| Notification tapped from killed state | App starts and refreshes; a buffered optional href is handled after startup |
-| Unpaired device | Message is ignored |
-| Wrong channel | Message is ignored |
-| Duplicate delivery ID | Existing notification is replaced |
+| Notification tapped from killed state  | App starts and refreshes; a buffered optional href is handled after startup        |
+| Unpaired device                        | Message is ignored                                                                 |
+| Wrong channel                          | Message is ignored                                                                 |
+| Duplicate delivery ID                  | Existing notification is replaced                                                  |
 
 - [ ] **Step 6: Verify token rotation and recovery**
 

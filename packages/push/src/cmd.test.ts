@@ -353,22 +353,25 @@ describe("direct push cmd", () => {
       "input_error",
     ],
     ["interruption", () => chunks(new Uint8Array([3])), false, "input_interrupted"],
-  ] as const)("TTY registration disables echo before readiness and restores it on %s", async (_label, source, ok, error) => {
-    process.env.OPENCODE_TEST_HOME = await tmp()
-    const terminal = terminalIO(source())
+  ] as const)(
+    "TTY registration disables echo before readiness and restores it on %s",
+    async (_label, source, ok, error) => {
+      process.env.OPENCODE_TEST_HOME = await tmp()
+      const terminal = terminalIO(source())
 
-    const result = await run("register", parse(["register", "--stdin"]), terminal.io)
+      const result = await run("register", parse(["register", "--stdin"]), terminal.io)
 
-    expect(result.ok).toBe(ok)
-    if (error) expect(result.error).toBe(error)
-    expect(terminal.events[0]).toBe("raw:true")
-    expect(terminal.events.indexOf("ready")).toBeGreaterThan(terminal.events.indexOf("raw:true"))
-    expect(terminal.events.indexOf("raw:false")).toBeGreaterThan(terminal.events.indexOf("ready"))
-    expect(terminal.events.indexOf("result")).toBeGreaterThan(terminal.events.indexOf("raw:false"))
-    expect(terminal.stdin.isRaw).toBe(false)
-    expect(terminal.stdout().startsWith('{"ready":true}\n')).toBe(true)
-    expect(terminal.stdout() + terminal.stderr()).not.toContain("private stream failure")
-  })
+      expect(result.ok).toBe(ok)
+      if (error) expect(result.error).toBe(error)
+      expect(terminal.events[0]).toBe("raw:true")
+      expect(terminal.events.indexOf("ready")).toBeGreaterThan(terminal.events.indexOf("raw:true"))
+      expect(terminal.events.indexOf("raw:false")).toBeGreaterThan(terminal.events.indexOf("ready"))
+      expect(terminal.events.indexOf("result")).toBeGreaterThan(terminal.events.indexOf("raw:false"))
+      expect(terminal.stdin.isRaw).toBe(false)
+      expect(terminal.stdout().startsWith('{"ready":true}\n')).toBe(true)
+      expect(terminal.stdout() + terminal.stderr()).not.toContain("private stream failure")
+    },
+  )
 
   test("TTY registration restores an existing raw mode", async () => {
     process.env.OPENCODE_TEST_HOME = await tmp()
@@ -814,5 +817,4 @@ describe("direct push cmd", () => {
     expect(process.exitCode).toBe(before)
     expect(memory.stdout()).toBe('{"ok":false,"error":"invalid_input"}\n')
   })
-
 })

@@ -19,7 +19,11 @@ export function fcm(env: NodeJS.ProcessEnv = process.env) {
       !credentials.client_email.trim()
     )
       return
-    if (!("private_key" in credentials) || typeof credentials.private_key !== "string" || !credentials.private_key.trim())
+    if (
+      !("private_key" in credentials) ||
+      typeof credentials.private_key !== "string" ||
+      !credentials.private_key.trim()
+    )
       return
     return { projectID: projectID.trim(), serviceAccountJSON }
   } catch {

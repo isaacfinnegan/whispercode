@@ -58,7 +58,12 @@ const MAX_REGISTER_BYTES = 16 * 1024
 // Task 7 transport must wait for this marker before writing registration JSON to a PTY.
 export const REGISTER_READY_LINE = '{"ready":true}\n'
 
-export async function run(cmd: string | undefined, opts: Opts, io = processIO(), dependencies: Partial<CmdDependencies> = {}) {
+export async function run(
+  cmd: string | undefined,
+  opts: Opts,
+  io = processIO(),
+  dependencies: Partial<CmdDependencies> = {},
+) {
   const next = { ...opts, io }
   switch ((cmd ?? "status") as Cmd) {
     case "install":
